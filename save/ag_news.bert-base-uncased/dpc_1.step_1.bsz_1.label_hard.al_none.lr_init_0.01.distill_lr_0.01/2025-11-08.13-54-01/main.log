@@ -1,0 +1,139 @@
+[2025-11-08 13:54:01,783][__main__][INFO] - Config:
+base:
+  experiment_name: ${data.task_name}.${model.model_name}
+  method: dpc_${distilled_data.data_per_label}.step_${learner_train.train_step}.bsz_${learner_train.batch_size_per_label}.label_${distilled_data.label_type}.al_${distilled_data.attention_label_type}.lr_init_${distilled_data.lr_init}.distill_lr_${train.lr_inputs_embeds}
+  run_name: ${base.method}.${now:%Y-%m-%d.%H-%M-%S}
+  save_dir_root: ./save
+  save_method_dir: ${base.save_dir_root}/${base.experiment_name}/${base.method}
+  save_dir: ${base.save_method_dir}/${now:%Y-%m-%d.%H-%M-%S}
+  data_dir_root: ./data
+  seed: 42
+data:
+  task_name: ag_news
+  datasets_path: ${base.data_dir_root}/${data.task_name}/datasets
+  preprocessed_datasets_path: ${base.data_dir_root}/${data.task_name}/datasets_for_${model.model_name}
+  train_batch_size: 32
+  valid_batch_size: 256
+  test_batch_size: 256
+  num_proc: 1
+  force_preprocess: false
+model:
+  task_name: ${data.task_name}
+  model_name: bert-base-uncased
+  use_pretrained_model: true
+  disable_dropout: true
+distilled_data:
+  pretrained_data_path: null
+  data_per_label: 1
+  attention_label_type: none
+  attention_loss_lambda: 1.0
+  seq_length: 512
+  label_type: hard
+  lr_for_step: true
+  lr_init: 0.01
+  lr_linear_decay: false
+  fix_order: true
+learner_train:
+  train_step: 1
+  batch_size_per_label: 1
+train:
+  skip_train: false
+  inner_loop: ${learner_train.train_step}
+  epoch: 30
+  lr_inputs_embeds: 0.01
+  lr_attention_labels: ${train.lr_inputs_embeds}
+  lr_labels: ${train.lr_inputs_embeds}
+  lr_lr: ${train.lr_inputs_embeds}
+  optimizer_type: adamw
+  scheduler_type: linear
+  warmup_ratio: 0.1
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  val_interval: 1
+  log_interval: -1
+  n_eval_model: 20
+  save_ckpt_dir: ${base.save_dir}/checkpoints
+  fp16: false
+  bf16: false
+evaluate:
+  task_name: ${data.task_name}
+  n_eval_model: 100
+  fp16: false
+  bf16: false
+
+[2025-11-08 13:54:01,979][__main__][INFO] - Loading datasets: (`ag_news`)
+[2025-11-08 13:54:02,297][data][INFO] - Datasets: DatasetDict({
+    train: Dataset({
+        features: ['text', 'labels'],
+        num_rows: 120000
+    })
+    validation: Dataset({
+        features: ['text', 'labels'],
+        num_rows: 7600
+    })
+})
+[2025-11-08 13:54:02,298][__main__][INFO] - Building Leaner model: (`bert-base-uncased`)
+[2025-11-08 13:54:12,315][huggingface_hub.utils._http][WARNING] - '(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /bert-base-uncased/resolve/main/config.json (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x71e7bc8e5a60>: Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 85c50830-2933-4246-a850-06a28cc46257)')' thrown while requesting HEAD https://huggingface.co/bert-base-uncased/resolve/main/config.json
+[2025-11-08 13:54:12,316][huggingface_hub.utils._http][WARNING] - Retrying in 1s [Retry 1/5].
+[2025-11-08 13:54:23,334][huggingface_hub.utils._http][WARNING] - '(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /bert-base-uncased/resolve/main/config.json (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x71e7bc8e55e0>: Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: f501d8f9-be1f-47c5-8388-183e1014e593)')' thrown while requesting HEAD https://huggingface.co/bert-base-uncased/resolve/main/config.json
+[2025-11-08 13:54:23,335][huggingface_hub.utils._http][WARNING] - Retrying in 2s [Retry 2/5].
+[2025-11-08 13:54:35,350][huggingface_hub.utils._http][WARNING] - '(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /bert-base-uncased/resolve/main/config.json (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x71e7bc85c9e0>: Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 70f7d5c6-b3f3-474a-b14a-c3f0ebd8582f)')' thrown while requesting HEAD https://huggingface.co/bert-base-uncased/resolve/main/config.json
+[2025-11-08 13:54:35,351][huggingface_hub.utils._http][WARNING] - Retrying in 4s [Retry 3/5].
+[2025-11-08 13:54:49,369][huggingface_hub.utils._http][WARNING] - '(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /bert-base-uncased/resolve/main/config.json (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x71e7bc85e2a0>: Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: ef8032f5-079c-4e54-951a-fae5dc566c33)')' thrown while requesting HEAD https://huggingface.co/bert-base-uncased/resolve/main/config.json
+[2025-11-08 13:54:49,370][huggingface_hub.utils._http][WARNING] - Retrying in 8s [Retry 4/5].
+[2025-11-08 13:55:07,385][huggingface_hub.utils._http][WARNING] - '(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /bert-base-uncased/resolve/main/config.json (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x71e7bc8c8cb0>: Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 4da4a6f2-a1bd-43af-9dd7-3444da15c403)')' thrown while requesting HEAD https://huggingface.co/bert-base-uncased/resolve/main/config.json
+[2025-11-08 13:55:07,385][huggingface_hub.utils._http][WARNING] - Retrying in 8s [Retry 5/5].
+[2025-11-08 13:55:25,399][huggingface_hub.utils._http][WARNING] - '(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /bert-base-uncased/resolve/main/config.json (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x71e7bc8bf140>: Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 15e70087-8cd3-414a-8f4d-6df33fae1021)')' thrown while requesting HEAD https://huggingface.co/bert-base-uncased/resolve/main/config.json
+[2025-11-08 13:55:35,893][huggingface_hub.utils._http][WARNING] - '(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /bert-base-uncased/resolve/main/tokenizer_config.json (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x71e7bc9cbb90>: Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 939398ad-cca9-4d0a-9c4f-46fb54ec6667)')' thrown while requesting HEAD https://huggingface.co/bert-base-uncased/resolve/main/tokenizer_config.json
+[2025-11-08 13:55:35,894][huggingface_hub.utils._http][WARNING] - Retrying in 1s [Retry 1/5].
+[2025-11-08 13:55:46,907][huggingface_hub.utils._http][WARNING] - '(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /bert-base-uncased/resolve/main/tokenizer_config.json (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x71e7bc9cbaa0>: Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: ee02e125-f4c9-4db9-b785-0870ffea76fa)')' thrown while requesting HEAD https://huggingface.co/bert-base-uncased/resolve/main/tokenizer_config.json
+[2025-11-08 13:55:46,907][huggingface_hub.utils._http][WARNING] - Retrying in 2s [Retry 2/5].
+[2025-11-08 13:55:58,921][huggingface_hub.utils._http][WARNING] - '(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /bert-base-uncased/resolve/main/tokenizer_config.json (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x71e7bc81fce0>: Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 21fcca7f-f4fb-4c2d-9a2e-39b86a51bd9e)')' thrown while requesting HEAD https://huggingface.co/bert-base-uncased/resolve/main/tokenizer_config.json
+[2025-11-08 13:55:58,922][huggingface_hub.utils._http][WARNING] - Retrying in 4s [Retry 3/5].
+[2025-11-08 13:56:12,935][huggingface_hub.utils._http][WARNING] - '(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /bert-base-uncased/resolve/main/tokenizer_config.json (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x71e7bc81e990>: Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 29329f0b-23db-427a-ac34-ef3a9b89e65b)')' thrown while requesting HEAD https://huggingface.co/bert-base-uncased/resolve/main/tokenizer_config.json
+[2025-11-08 13:56:12,937][huggingface_hub.utils._http][WARNING] - Retrying in 8s [Retry 4/5].
+[2025-11-08 13:56:30,950][huggingface_hub.utils._http][WARNING] - '(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /bert-base-uncased/resolve/main/tokenizer_config.json (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x71e7bc81c0b0>: Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: bbd09f1f-4981-4f19-a6c7-1bb94e764bd6)')' thrown while requesting HEAD https://huggingface.co/bert-base-uncased/resolve/main/tokenizer_config.json
+[2025-11-08 13:56:30,951][huggingface_hub.utils._http][WARNING] - Retrying in 8s [Retry 5/5].
+[2025-11-08 13:56:48,966][huggingface_hub.utils._http][WARNING] - '(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /bert-base-uncased/resolve/main/tokenizer_config.json (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x71e7bc807ce0>: Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 4ae9b9e8-d827-485b-a4ef-6762e5fc8c18)')' thrown while requesting HEAD https://huggingface.co/bert-base-uncased/resolve/main/tokenizer_config.json
+[2025-11-08 13:56:59,177][data][INFO] - Load preprocessed datasets from `./data/ag_news/datasets_for_bert-base-uncased`
+[2025-11-08 13:58:31,148][evaluate.loading][WARNING] - Using the latest cached version of the module from /home/aviral/.cache/huggingface/modules/evaluate_modules/metrics/evaluate-metric--accuracy/f887c0aab52c2d38e1f8a215681126379eca617f96c447638f751434e8e65b14 (last modified on Sat Nov  8 08:44:42 2025) since it couldn't be found locally at evaluate-metric--accuracy, or remotely on the Hugging Face Hub.
+[2025-11-08 13:58:34,269][trainer][INFO] - Optimizer: AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.01
+    maximize: False
+    weight_decay: 0.0
+
+Parameter Group 1
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.01
+    maximize: False
+    weight_decay: 0.01
+
+Parameter Group 2
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.01
+    maximize: False
+    weight_decay: 0.01
+)
+[2025-11-08 14:02:18,962][trainer][INFO] - Validation [ 0/30]: {'accuracy': 0.25157894736842107, 'loss': 1.4104239754927785}
+[2025-11-08 14:02:19,076][distilled_data][INFO] - Save distilled data in `./save/ag_news.bert-base-uncased/dpc_1.step_1.bsz_1.label_hard.al_none.lr_init_0.01.distill_lr_0.01/2025-11-08.13-54-01/checkpoints/best-ckpt`
+[2025-11-08 14:02:19,127][trainer][INFO] - Start training!!

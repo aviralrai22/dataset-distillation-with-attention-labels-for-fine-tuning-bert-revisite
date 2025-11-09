@@ -1,0 +1,14 @@
+artifact_uri: file:///home/aviral/projects/project2/dataset-distillation-with-attention-labels/src/mlruns/721430909270629220/ec970eb03fdc4ca8a47e9d04aa006148/artifacts
+end_time: 1762666454083
+entry_point_name: ''
+experiment_id: '721430909270629220'
+lifecycle_stage: active
+run_id: ec970eb03fdc4ca8a47e9d04aa006148
+run_name: dpc_1.step_1.bsz_1.label_hard.al_none.lr_init_0.01.distill_lr_0.01.2025-11-09.05-08-40
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1762664920950
+status: 4
+tags: []
+user_id: aviral

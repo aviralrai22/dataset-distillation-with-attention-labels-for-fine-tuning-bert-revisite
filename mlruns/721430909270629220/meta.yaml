@@ -1,0 +1,6 @@
+artifact_location: file:///home/aviral/projects/project2/dataset-distillation-with-attention-labels/src/mlruns/721430909270629220
+creation_time: 1762591295549
+experiment_id: '721430909270629220'
+last_update_time: 1762591295549
+lifecycle_stage: active
+name: ag_news.bert-base-uncased
